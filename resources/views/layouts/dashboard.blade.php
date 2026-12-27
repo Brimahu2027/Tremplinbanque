@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06283D">
   <title>@yield('title', 'Mon espace') | Tremplin Banque</title>
@@ -17,11 +18,13 @@
         <a class="dashboard-nav-link active" href="{{ auth()->user()->role === 'admin' ? route('admin.dashboard') : route('client.dashboard') }}"><x-icon name="grid" />Vue d’ensemble</a>
         @if(auth()->user()->role === 'admin')
           <span class="dashboard-nav-label">GESTION</span>
+          <a class="dashboard-nav-link {{ request()->routeIs('admin.registration-document*') ? 'active' : '' }}" href="{{ route('admin.registration-documents') }}"><x-icon name="file" />Documents d’inscription</a>
           <span class="dashboard-nav-link is-disabled" aria-disabled="true"><x-icon name="file" />Demandes clients <small>À venir</small></span>
           <span class="dashboard-nav-link is-disabled" aria-disabled="true"><x-icon name="users" />Utilisateurs <small>À venir</small></span>
           <span class="dashboard-nav-link is-disabled" aria-disabled="true"><x-icon name="mail" />Messages <small>À venir</small></span>
         @else
           <span class="dashboard-nav-label">MON ESPACE</span>
+          <a class="dashboard-nav-link {{ request()->routeIs('client.registration-document*') ? 'active' : '' }}" href="{{ route('client.registration-document') }}"><x-icon name="file" />Document d’inscription</a>
           <a class="dashboard-nav-link {{ request()->routeIs('client.requests.*') ? 'active' : '' }}" href="{{ route('client.requests.index') }}"><x-icon name="file" />Mes demandes</a>
           <a class="dashboard-nav-link" href="{{ route('client.requests.index') }}"><x-icon name="folder" />Mes pièces</a>
           <a class="dashboard-nav-link {{ request()->routeIs('client.profile') ? 'active' : '' }}" href="{{ route('client.profile') }}"><x-icon name="user" />Mon profil</a>

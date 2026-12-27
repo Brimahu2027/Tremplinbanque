@@ -9,8 +9,11 @@ use App\Http\Controllers\UserAuthController;
 use App\Http\Controllers\ClientRegistrationController;
 use App\Http\Controllers\AccountRequestController;
 use App\Http\Controllers\ClientProfileController;
+use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\RegistrationDocumentController;
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('/a-propos', [PublicPageController::class, 'show'])->defaults('slug', 'a-propos')->name('public.about');
 Route::get('/services', [PublicPageController::class, 'show'])->defaults('slug', 'services')->name('public.services');
 Route::get('/nos-comptes', [PublicPageController::class, 'show'])->defaults('slug', 'comptes')->name('public.accounts');
@@ -32,9 +35,13 @@ Route::post('/administration/connexion', [AdminAuthController::class, 'store'])-
 Route::post('/deconnexion', [AdminAuthController::class, 'destroy'])->middleware('auth')->name('logout');
 Route::middleware(['auth', 'administrator'])->prefix('administration')->name('admin.')->group(function (): void {
     Route::view('/', 'admin.dashboard')->name('dashboard');
+    Route::get('/documents-inscription', [RegistrationDocumentController::class, 'index'])->name('registration-documents');
+    Route::get('/documents-inscription/{user}', [RegistrationDocumentController::class, 'show'])->name('registration-document.show');
 });
 Route::middleware(['auth', 'client'])->prefix('espace-client')->name('client.')->group(function (): void {
     Route::view('/', 'client.dashboard')->name('dashboard');
+    Route::get('/document-inscription', [RegistrationDocumentController::class, 'create'])->name('registration-document');
+    Route::post('/document-inscription', [RegistrationDocumentController::class, 'store'])->name('registration-document.store');
     Route::get('/profil', [ClientProfileController::class, 'edit'])->name('profile');
     Route::put('/profil', [ClientProfileController::class, 'update'])->name('profile.update');
     Route::get('/demandes', [AccountRequestController::class, 'index'])->name('requests.index');

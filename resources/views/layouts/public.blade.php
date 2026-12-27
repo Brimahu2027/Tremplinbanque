@@ -1,11 +1,25 @@
 <!doctype html>
 <html lang="fr">
 <head>
+  @php($seo = \App\Support\PublicSeo::metadata($page ?? null, request()->route()?->getName()))
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#06283D">
-  <meta name="description" content="{{ $page?->meta_description ?? 'Découvrez Tremplin Banque, un projet pédagogique de banque fictive.' }}">
-  <title>{{ $page?->meta_title ?? (($settings['bank_name'] ?? 'Tremplin Banque').' | L’élan de vos projets') }}</title>
+  <meta name="description" content="{{ $seo['description'] }}">
+  <title>{{ $seo['title'] }}</title>
+  <link rel="canonical" href="{{ $seo['canonical'] }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="{{ $settings['bank_name'] ?? 'Tremplin Banque' }}">
+  <meta property="og:title" content="{{ $seo['title'] }}">
+  <meta property="og:description" content="{{ $seo['description'] }}">
+  <meta property="og:url" content="{{ $seo['canonical'] }}">
+  <meta property="og:image" content="{{ $seo['image'] }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ $seo['title'] }}">
+  <meta name="twitter:description" content="{{ $seo['description'] }}">
+  <meta name="twitter:image" content="{{ $seo['image'] }}">
+  <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'WebPage', 'name' => $seo['title'], 'description' => $seo['description'], 'url' => $seo['canonical'], 'inLanguage' => 'fr'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
   <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
   <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">

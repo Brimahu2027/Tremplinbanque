@@ -28,6 +28,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'estimated_monthly_income' => 'decimal:2',
             'reviewed_at' => 'datetime',
+            'registration_pdf_submitted_at' => 'datetime',
             'password' => 'hashed',
         ];
     }

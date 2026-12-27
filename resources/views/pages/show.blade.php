@@ -2,7 +2,7 @@
 
 @section('content')
   @php($hero = $page->sections->firstWhere('section_key', 'hero'))
-  <section class="page-hero page-hero--{{ $page->slug }}" @if($hero?->media_path) style="--page-image: url('{{ asset($hero->media_path) }}')" @endif>
+  <section class="page-hero page-hero--{{ $page->slug }}" @if($hero?->media_path) style="--page-image: url('{{ asset(\App\Support\PublicImages::optimizedPath($hero->media_path)) }}')" @endif>
     <div class="page-hero-shade"></div>
     <div class="page-hero-content section-wrap reveal">
       <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="{{ route('home') }}">Accueil</a><span aria-hidden="true">/</span><span>{{ $page->title }}</span></nav>

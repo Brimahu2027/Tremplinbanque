@@ -2,7 +2,7 @@
 
 @section('content')
   @php($hero = $page->sections->firstWhere('section_key', 'hero'))
-  <section class="page-hero page-hero--contact" @if($hero?->media_path) style="--page-image: url('{{ asset($hero->media_path) }}')" @endif>
+  <section class="page-hero page-hero--contact" @if($hero?->media_path) style="--page-image: url('{{ asset(\App\Support\PublicImages::optimizedPath($hero->media_path)) }}')" @endif>
     <div class="page-hero-shade"></div><div class="page-hero-content section-wrap reveal"><nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="{{ route('home') }}">Accueil</a><span aria-hidden="true">/</span><span>Contact</span></nav><p class="eyebrow"><span class="eyebrow-line"></span>{{ $hero->settings['eyebrow'] ?? 'À VOTRE ÉCOUTE' }}</p><h1>{{ $hero->heading }}</h1><p class="page-hero-lead">{{ $hero->body }}</p></div><div class="hero-side-label">TREMPLIN BANQUE <span>·</span> CONTACT</div>
   </section>
 

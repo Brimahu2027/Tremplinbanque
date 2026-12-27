@@ -6,6 +6,9 @@
   @php($recentRequests = auth()->user()->accountRequests()->with('accountType')->latest()->take(3)->get())
   <div class="dashboard-page-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> ESPACE CLIENT</p><h1>Bonjour {{ auth()->user()->first_name }}.</h1><p>Suivez vos demandes et retrouvez les prochaines étapes de votre parcours.</p></div><a class="button" href="{{ route('client.requests.create') }}">Nouvelle demande <x-icon name="arrow-up-right" /></a></div>
   @if(session('success'))<p class="dashboard-flash">{{ session('success') }}</p>@endif
+  @unless(auth()->user()->registration_pdf_path)
+    <section class="client-status-card"><span class="client-status-icon"><x-icon name="file" /></span><div><strong>Document d’inscription à transmettre</strong><p>Ajoutez votre fichier PDF depuis la page dédiée.</p><a class="dashboard-text-link" href="{{ route('client.registration-document') }}">Ajouter le PDF <x-icon name="arrow-up-right" /></a></div></section>
+  @endunless
   @if(auth()->user()->status !== 'approved')<section class="client-status-card"><span class="client-status-icon"><x-icon name="clock" /></span><div><strong>Votre espace est en cours d’examen</strong><p>Vous pouvez créer un brouillon et ajouter les pièces demandées. La transmission finale sera disponible après validation de votre inscription.</p></div><span class="request-status request-status--pending">En attente</span></section>@endif
   <div class="client-dashboard-section-heading"><h2>Demandes récentes</h2><a href="{{ route('client.requests.index') }}">Tout afficher <x-icon name="arrow-up-right" /></a></div>
   @forelse($recentRequests as $request)

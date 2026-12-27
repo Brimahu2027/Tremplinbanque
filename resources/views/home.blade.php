@@ -2,7 +2,7 @@
 
 @section('content')
   @php($hero = $page?->sections->firstWhere('section_key', 'hero'))
-  <section class="hero" id="accueil" @if($hero?->media_path) style="--hero-image: url('{{ asset($hero->media_path) }}')" @endif>
+  <section class="hero" id="accueil" @if($hero?->media_path) style="--hero-image: url('{{ asset(\App\Support\PublicImages::optimizedPath($hero->media_path)) }}')" @endif>
     <div class="hero-copy reveal">
       <p class="eyebrow"><span class="eyebrow-line"></span>{{ $hero?->settings['eyebrow'] ?? 'VOTRE BANQUE, À VOTRE RYTHME' }}</p>
       <h1>{{ $hero?->heading ?? 'Donnez de l’élan à vos projets.' }}</h1>
