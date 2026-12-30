@@ -6,7 +6,7 @@
   <section class="admin-auth-card">
     <p class="eyebrow"><span class="eyebrow-line"></span> VÉRIFICATION</p>
     <h1>Vérifiez votre adresse e-mail</h1>
-    <p class="admin-auth-lead">Saisissez le code à six chiffres envoyé à <strong>{{ auth()->user()->email }}</strong>. Il est valable dix minutes.</p>
+    <p class="admin-auth-lead">Saisissez le code à six chiffres envoyé à <strong>{{ $email }}</strong>. Il est valable dix minutes.</p>
     @if(session('status'))<p class="auth-status">{{ session('status') }}</p>@endif
     @if(session('delivery_error'))<p class="field-error">{{ session('delivery_error') }}</p>@endif
     <form method="post" action="{{ route('verification.verify') }}" class="admin-login-form">

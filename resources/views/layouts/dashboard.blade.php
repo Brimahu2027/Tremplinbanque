@@ -18,7 +18,7 @@
         <a class="dashboard-nav-link active" href="{{ auth()->user()->role === 'admin' ? route('admin.dashboard') : route('client.dashboard') }}"><x-icon name="grid" />Vue d’ensemble</a>
         @if(auth()->user()->role === 'admin')
           <span class="dashboard-nav-label">GESTION</span>
-          <a class="dashboard-nav-link {{ request()->routeIs('admin.registration-document*') ? 'active' : '' }}" href="{{ route('admin.registration-documents') }}"><x-icon name="file" />Documents d’inscription</a>
+          <a class="dashboard-nav-link {{ request()->routeIs('admin.registration-document*') ? 'active' : '' }}" href="{{ route('admin.registration-documents') }}"><x-icon name="file" />Documents d’inscription<span data-review-badge hidden style="margin-left:auto;min-width:20px;padding:2px 6px;border-radius:12px;background:#d92d20;color:#fff;font-size:11px;font-weight:700;text-align:center"></span></a>
           <span class="dashboard-nav-link is-disabled" aria-disabled="true"><x-icon name="file" />Demandes clients <small>À venir</small></span>
           <span class="dashboard-nav-link is-disabled" aria-disabled="true"><x-icon name="users" />Utilisateurs <small>À venir</small></span>
           <span class="dashboard-nav-link is-disabled" aria-disabled="true"><x-icon name="mail" />Messages <small>À venir</small></span>
@@ -33,7 +33,7 @@
       <form class="dashboard-logout" method="post" action="{{ route('logout') }}">@csrf<button type="submit"><x-icon name="logout" />Déconnexion</button></form>
     </aside>
     <div class="dashboard-content">
-      <header class="dashboard-topbar"><button class="dashboard-menu-toggle" type="button" aria-expanded="false" aria-controls="dashboard-sidebar"><x-icon name="menu" /><span class="sr-only">Ouvrir la navigation</span></button><span>{{ auth()->user()->role === 'admin' ? 'Administration' : 'Espace client' }}</span><a href="{{ route('home') }}">Retour au site <x-icon name="arrow-up-right" /></a></header>
+      <header class="dashboard-topbar"><button class="dashboard-menu-toggle" type="button" aria-expanded="false" aria-controls="dashboard-sidebar"><x-icon name="menu" /><span class="sr-only">Ouvrir la navigation</span></button><span>{{ auth()->user()->role === 'admin' ? 'Administration' : 'Espace client' }}</span>@if(auth()->user()->role === 'admin')<a href="{{ route('admin.registration-documents') }}">Demandes en attente <span data-review-badge hidden style="min-width:20px;padding:2px 6px;border-radius:12px;background:#d92d20;color:#fff;font-size:11px;font-weight:700;text-align:center"></span></a>@endif<a href="{{ route('home') }}">Retour au site <x-icon name="arrow-up-right" /></a></header>
       <main class="dashboard-main">@yield('content')</main>
     </div>
   </div>
@@ -46,6 +46,11 @@
       dashboardSidebar?.classList.toggle('is-open', !isOpen);
     });
   </script>
+  @if(auth()->user()->role === 'admin')
+    @include('partials.admin-notifications')
+  @elseif(auth()->user()->status === 'pending' && auth()->user()->registration_pdf_path && auth()->user()->selfie_path)
+    @include('partials.client-status-watch')
+  @endif
 </body>
 </html>
 

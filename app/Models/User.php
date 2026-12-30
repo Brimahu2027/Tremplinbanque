@@ -29,8 +29,18 @@ class User extends Authenticatable
             'estimated_monthly_income' => 'decimal:2',
             'reviewed_at' => 'datetime',
             'registration_pdf_submitted_at' => 'datetime',
+            'selfie_submitted_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // Clients dont le dossier complet attend une décision.
+    public function scopeAwaitingReview($query)
+    {
+        return $query->where('role', 'client')->where('status', 'pending')
+            ->whereNotNull('email_verified_at')
+            ->whereNotNull('registration_pdf_path')
+            ->whereNotNull('selfie_path');
     }
 
     public function reviewer(): BelongsTo
